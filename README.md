@@ -69,13 +69,15 @@ playwright.config.ts     Site address, browser, report, screenshots and traces
 .github/workflows/       Runs the tests on GitHub
 ```
 
-## When a test fails
+## The report
 
 The report is one simple page. It lists each test with its four steps and how long each one took, so you can see exactly where a test stopped. A failed test also shows a screenshot of the page at that moment.
 
-To see it for yourself, change `"High Priority"` to `"Low Priority"` in the "Offline mode" row, then run `npm test` and `npm run report`. Test 5 fails at step 4, and the other five still pass:
+To see it for yourself, change `"High Priority"` to `"Low Priority"` in the "Offline mode" row, then run `npm test` and `npm run report`. Test 5 fails at step 4, and the other five still pass.
 
-![Report showing test 5 failing at step 4, Verify the tags](docs/failed-report.png)
+| All tests pass | Test 5 fails at step 4 |
+|---|---|
+| ![Report with all six tests passing](docs/passing-report.png) | ![Report with test 5 failing at step 4 and a screenshot of the page](docs/failing-report.png) |
 
 For more detail, every failure also saves a trace, which replays the test action by action. `npm test` prints the command to open it.
 
