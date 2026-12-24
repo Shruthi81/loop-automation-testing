@@ -20,7 +20,7 @@ npm test
 |---|---|
 | `npm test` | Runs all the tests |
 | `npm run test:headed` | Runs them in a visible browser |
-| `npm run report` | Opens the HTML report from the last run |
+| `npm run report` | Opens the report from the last run |
 | `npm run typecheck` | Checks the TypeScript types |
 
 ## What is tested
@@ -63,17 +63,21 @@ tests/
   data/user.json         The demo login
   pages/LoginPage.ts     How to log in
   pages/BoardPage.ts     How to find projects, tasks and tags
+reporters/
+  StepsReporter.ts       Builds the simple report page
 playwright.config.ts     Site address, browser, report, screenshots and traces
 .github/workflows/       Runs the tests on GitHub
 ```
 
 ## When a test fails
 
-The steps are named, so the report shows exactly where a test stopped. Each failure also comes with a screenshot and a trace, which replays the test action by action.
+The report is one simple page. It lists each test with its four steps and how long each one took, so you can see exactly where a test stopped. A failed test also shows a screenshot of the page at that moment.
 
 To see it for yourself, change `"High Priority"` to `"Low Priority"` in the "Offline mode" row, then run `npm test` and `npm run report`. Test 5 fails at step 4, and the other five still pass:
 
-![HTML report showing test 5 failing at step 4, Verify the tags](docs/failed-report.png)
+![Report showing test 5 failing at step 4, Verify the tags](docs/failed-report.png)
+
+For more detail, every failure also saves a trace, which replays the test action by action. `npm test` prints the command to open it.
 
 Each of these mistakes in the data makes the matching step fail:
 
@@ -90,8 +94,9 @@ Each of these mistakes in the data makes the matching step fail:
 - **The full tag list is compared.** Missing, wrong and extra tags all fail. Tags must also be in the order shown on the card.
 - **Selectors live in page objects.** If the site changes, there is one place to fix.
 - **Selectors use what a user sees.** Labels, buttons and headings come first. Tags are the exception: the app has no test IDs, so they are found by their CSS class. A `data-testid` on each tag would be sturdier.
+- **The report is a small custom reporter.** Playwright's built-in HTML report also lists every click and code snippet. This one keeps only the named steps, so anyone can read it.
 - **The login is in the repository on purpose.** It is a shared demo account. Real credentials would go in environment variables and GitHub secrets.
 
 ## Continuous integration
 
-[GitHub Actions](.github/workflows/playwright.yml) runs the tests on every push to `main` and on every pull request. The HTML report is attached to each run under **Artifacts**, whether the tests pass or fail.
+[GitHub Actions](.github/workflows/playwright.yml) runs the tests on every push to `main` and on every pull request. The report is attached to each run under **Artifacts**, whether the tests pass or fail. If a test fails, its trace is there too.

@@ -7,7 +7,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   // The demo app is a live site, so allow one retry in CI for network blips.
   retries: process.env.CI ? 1 : 0,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['./reporters/StepsReporter.ts']],
   use: {
     baseURL: 'https://create-asana-like-pr-39y5.bolt.host',
     screenshot: 'only-on-failure',
